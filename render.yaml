@@ -1,0 +1,27 @@
+# Upload the contents of the GrandHotel folder as a GitHub repository.
+# Render Dashboard > New > Blueprint > select the GitHub repository.
+services:
+  - type: web
+    name: grand-hotel-v8
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
+      - key: GRANDHOTEL_ADMIN_EMAIL
+        value: admin@grandhotel.kz
+      - key: GRANDHOTEL_ADMIN_PASSWORD
+        sync: false
+      - key: ConnectionStrings__Hotel
+        fromDatabase:
+          name: grand-hotel-db
+          property: connectionString
+
+databases:
+  - name: grand-hotel-db
+    plan: free
+    databaseName: grandhotel
+    user: grandhotel

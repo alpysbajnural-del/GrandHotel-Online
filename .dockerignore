@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+App_Data/
+PORTABLE_WIN_X64/
+.git/
+.vs/
+*.db
+*.db-shm
+*.db-wal
+admin-login.txt
+*.zip
